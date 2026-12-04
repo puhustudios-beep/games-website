@@ -193,3 +193,5 @@ section{padding:6rem 0}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+a.store:hover{color:#fff;border-color:var(--candle);transform:translateY(-2px)}
+a.store{transition:transform .15s,border-color .15s}
