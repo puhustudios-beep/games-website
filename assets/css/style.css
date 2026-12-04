@@ -1,0 +1,195 @@
+/* ---------- Fonts (bundled, SIL OFL) ---------- */
+@font-face{font-family:"Jolly Lodger";src:url("../fonts/jolly-lodger.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Francois One";src:url("../fonts/francois-one.woff2") format("woff2");font-display:swap}
+
+/* ---------- Palette (from the game's gothic-castle UI) ---------- */
+:root{
+  --coal:#0f1315; --night:#141b1e; --slate:#1d2629; --stone:#2a3134; --stone-2:#363e42;
+  --line:#3d4549; --steel:#3a5c7c; --steel-hi:#5f8bb3;
+  --blood:#7a1f27; --blood-hi:#a8323a; --title:#d6343a;
+  --brass:#926e4a; --candle:#ebc68e; --bone:#d8cdb9; --dim:#958779;
+  --radius:6px; --max:1180px;
+  --shadow:0 18px 40px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Francois One",system-ui,sans-serif;letter-spacing:.02em;
+  color:var(--bone);background:var(--coal);line-height:1.55;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%,rgba(58,92,124,.25),transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 110%,rgba(122,31,39,.18),transparent 70%);
+  min-height:100vh;
+}
+img{max-width:100%;display:block}
+a{color:var(--candle);text-decoration:none}
+a:hover{color:#fff}
+.wrap{width:min(var(--max),92vw);margin:0 auto}
+
+h1,h2,h3,.display{font-family:"Jolly Lodger","Francois One",cursive;font-weight:400;letter-spacing:.04em;line-height:1.02}
+h1{font-size:clamp(3.4rem,9vw,7rem)}
+h2{font-size:clamp(2.6rem,5.5vw,4rem);color:var(--title);text-shadow:0 3px 0 #000}
+h3{font-size:2rem;color:#fff}
+.eyebrow{font-size:.85rem;text-transform:uppercase;letter-spacing:.25em;color:var(--dim)}
+.lead{font-size:1.15rem;color:var(--bone);max-width:60ch}
+.muted{color:var(--dim)}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(15,19,21,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:"Jolly Lodger",cursive;font-size:2rem;color:#fff}
+.brand-mark{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9bd,var(--candle) 45%,#a37a40 100%);box-shadow:0 0 18px rgba(235,198,142,.5)}
+.nav{display:flex;gap:1.6rem;list-style:none}
+.nav a{color:var(--bone);text-transform:uppercase;font-size:.9rem;letter-spacing:.12em}
+.nav a:hover,.nav a.active{color:var(--candle)}
+.nav-toggle{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+@media (max-width:760px){
+  .nav-toggle{display:block}
+  .nav{position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;background:var(--night);border-bottom:1px solid var(--line);display:none}
+  .nav.open{display:flex}
+  .nav a{display:block;padding:1rem 4vw;border-top:1px solid var(--line)}
+}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:"Jolly Lodger",cursive;font-size:1.7rem;letter-spacing:.06em;
+  padding:.55rem 1.6rem .45rem;border:2px solid #000;border-radius:3px;color:#fff;cursor:pointer;
+  background:linear-gradient(#3f6a90,var(--steel));box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 4px 0 #000;transition:transform .15s,filter .15s}
+.btn:hover{color:#fff;filter:brightness(1.12);transform:translateY(-2px)}
+.btn.blood{background:linear-gradient(#94303a,var(--blood))}
+.btn.ghost{background:transparent;border-color:var(--line);box-shadow:none}
+
+/* ---------- Sections ---------- */
+section{padding:6rem 0}
+.section-head{text-align:center;margin-bottom:3rem}
+.section-head p{margin:.8rem auto 0}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--brass),transparent);opacity:.5}
+
+/* ---------- Hero (studio) ---------- */
+.hero{position:relative;overflow:hidden;padding:7rem 0 6rem;text-align:center}
+.hero .moon{position:absolute;width:420px;height:420px;border-radius:50%;top:-140px;right:-80px;
+  background:radial-gradient(circle at 40% 40%,#f6dfba,#d9b58b 60%,#b58f69);opacity:.22;filter:blur(1px)}
+.hero h1{color:#fff;text-shadow:0 5px 0 #000,0 0 40px rgba(214,52,58,.25)}
+.hero h1 span{color:var(--title)}
+.hero .lead{margin:1.2rem auto 2.2rem}
+
+/* ---------- Game cards (studio index) ---------- */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.game-card{position:relative;background:var(--stone);border:1px solid #000;outline:1px solid var(--line);outline-offset:-5px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s}
+.game-card:hover{transform:translateY(-6px)}
+.game-card .art{display:block;aspect-ratio:4/3;overflow:hidden;position:relative}
+.game-card .art img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.game-card:hover .art img{transform:scale(1.05)}
+.game-card .body{padding:1.4rem 1.6rem 1.8rem}
+.game-card h3{font-size:2.6rem}
+.game-card p{color:var(--bone);margin:.4rem 0 1.2rem}
+.tag{display:inline-block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;padding:.25rem .6rem;border:1px solid var(--brass);color:var(--candle);border-radius:2px;margin-right:.4rem}
+.game-card.soon{display:grid;place-items:center;min-height:420px;background:repeating-linear-gradient(45deg,var(--slate) 0 14px,#192124 14px 28px)}
+.game-card.soon .inner{text-align:center;padding:2rem}
+.game-card.soon .q{font-family:"Jolly Lodger",cursive;font-size:6rem;color:var(--line);line-height:1}
+
+/* ---------- Game hero ---------- */
+.game-hero{position:relative;min-height:88vh;display:grid;align-items:center;overflow:hidden;padding:4rem 0}
+.game-hero .bg{position:absolute;inset:0;background:url("../img/keyart-cast.webp") center 20%/cover no-repeat;opacity:.38;filter:saturate(.9)}
+.game-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--coal) 25%,rgba(15,19,21,.55) 60%,rgba(15,19,21,.2)),linear-gradient(0deg,var(--coal),transparent 30%)}
+.game-hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.game-hero h1{color:#fff;font-size:clamp(4.5rem,11vw,9rem);text-shadow:0 6px 0 #000}
+.game-hero .tagline{font-family:"Jolly Lodger",cursive;font-size:2.4rem;color:var(--candle);margin:.2rem 0 1rem}
+.game-hero .lead{margin-bottom:2rem}
+.phone{width:min(330px,80vw);margin:0 auto;border:10px solid #050607;border-radius:42px;overflow:hidden;box-shadow:var(--shadow),0 0 0 2px var(--line);transform:rotate(3deg);background:#000}
+.phone img{width:100%}
+.stores{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.store{display:flex;align-items:center;gap:.7rem;padding:.55rem 1.1rem;border:1px solid var(--line);border-radius:8px;background:#000;color:#fff;min-width:190px}
+.store svg{width:26px;height:26px;fill:#fff}
+.store small{display:block;font-size:.68rem;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.store b{font-weight:400;font-size:1.1rem}
+.store.disabled{opacity:.7;cursor:default}
+@media (max-width:860px){.game-hero .wrap{grid-template-columns:1fr;text-align:center}.game-hero .lead{margin-inline:auto}.stores{justify-content:center}.game-hero::after{background:linear-gradient(0deg,var(--coal) 20%,rgba(15,19,21,.7))}}
+
+/* ---------- How to play ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;counter-reset:s}
+.step{background:var(--stone);border:1px solid #000;border-radius:var(--radius);padding:1.8rem 1.6rem;position:relative;box-shadow:var(--shadow)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:1.4rem;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  font-family:"Jolly Lodger",cursive;font-size:1.7rem;background:var(--blood);border:2px solid #000;color:#fff}
+.step h3{margin:.4rem 0 .4rem;font-size:2.1rem}
+
+/* ---------- Showcase rows ---------- */
+.show{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:6rem}
+.show:last-child{margin-bottom:0}
+.show.rev .txt{order:2}
+.show .shot{max-width:340px;margin:0 auto;border:8px solid #050607;border-radius:34px;overflow:hidden;box-shadow:var(--shadow)}
+.show h3{font-size:2.8rem;color:var(--candle);margin-bottom:.8rem}
+.show ul{list-style:none;margin-top:1.2rem}
+.show li{padding:.45rem 0 .45rem 1.6rem;position:relative;border-bottom:1px solid rgba(61,69,73,.6)}
+.show li::before{content:"✦";position:absolute;left:0;color:var(--brass)}
+@media (max-width:860px){.show{grid-template-columns:1fr;gap:2rem}.show.rev .txt{order:0}}
+
+/* ---------- Survivors ---------- */
+.heroes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.2rem}
+.hero-card{background:#1b2023;border:2px solid #000;border-radius:var(--radius);overflow:hidden;text-align:center;transition:transform .2s,box-shadow .2s}
+.hero-card:hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--brass),var(--shadow)}
+.hero-card img{width:100%;aspect-ratio:1;object-fit:cover}
+.hero-card .name{font-family:"Jolly Lodger",cursive;font-size:2rem;color:#fff;background:#151a1c;border-top:2px solid #000;padding:.25rem 0 .1rem}
+.hero-card p{font-size:.92rem;padding:.6rem .8rem 1rem;color:var(--bone);min-height:5.2em}
+.hero-card.starter{background:#a89470;color:#2c2116}
+.hero-card.starter .name{background:#7a5a3a}
+.hero-card.starter p{color:#2c2116}
+
+/* ---------- Ghosts ---------- */
+.ghosts{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center}
+.ghost{width:240px;text-align:center}
+.ghost .frame{border:3px solid #000;border-radius:10px;overflow:hidden;background:#7a1f27;box-shadow:var(--shadow)}
+.ghost .name{font-family:"Jolly Lodger",cursive;font-size:2.2rem;color:#f2b8a9;background:#5d1820;border-top:2px solid #000}
+.ghost p{margin-top:.8rem;font-size:.95rem}
+.ghost.unknown .frame{background:#1c2225;display:grid;place-items:center;aspect-ratio:1/1.2;font-family:"Jolly Lodger",cursive;font-size:7rem;color:#3a4246}
+
+/* ---------- Buildings ---------- */
+.builds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.build{display:flex;gap:1rem;align-items:center;background:var(--stone);border:1px solid #000;border-radius:var(--radius);padding:.8rem}
+.build img{width:78px;height:78px;border:2px solid #000;border-radius:3px;flex:none}
+.build b{font-family:"Jolly Lodger",cursive;font-weight:400;font-size:1.7rem;color:#fff;display:block;line-height:1}
+.build span{font-size:.9rem;color:var(--bone)}
+
+/* ---------- Stats strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;text-align:center;padding:2.4rem 0}
+.stats b{display:block;font-family:"Jolly Lodger",cursive;font-weight:400;font-size:4rem;color:var(--candle);line-height:1}
+.stats span{text-transform:uppercase;letter-spacing:.15em;font-size:.8rem;color:var(--dim)}
+
+/* ---------- Gallery ---------- */
+.gallery{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1rem .2rem 1.6rem;scrollbar-color:var(--brass) var(--slate)}
+.gallery button{flex:0 0 220px;scroll-snap-align:start;border:6px solid #050607;border-radius:26px;overflow:hidden;cursor:zoom-in;background:#000;padding:0;transition:transform .2s}
+.gallery button:hover{transform:translateY(-5px)}
+.lightbox{position:fixed;inset:0;background:rgba(5,6,7,.94);display:none;place-items:center;z-index:100;padding:3vh}
+.lightbox.open{display:grid}
+.lightbox img{max-height:94vh;width:auto;border-radius:18px;box-shadow:var(--shadow)}
+.lightbox .lb-btn{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:3rem;cursor:pointer;padding:1rem;opacity:.7}
+.lightbox .lb-btn:hover{opacity:1}
+.lightbox .prev{left:1vw}.lightbox .next{right:1vw}
+.lightbox .close{top:1.5rem;right:1.5rem;transform:none;font-size:2.4rem}
+
+/* ---------- Art banner ---------- */
+.banner{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.banner img{border:3px solid #000;border-radius:var(--radius);box-shadow:var(--shadow)}
+@media (max-width:860px){.banner{grid-template-columns:1fr}}
+
+/* ---------- CTA ---------- */
+.cta{text-align:center;background:linear-gradient(180deg,transparent,rgba(122,31,39,.18));}
+.cta .stores{justify-content:center;margin-top:2rem}
+
+/* ---------- Legal pages ---------- */
+.legal{max-width:780px;margin:0 auto;padding:4rem 0 6rem}
+.legal h1{font-size:4.5rem;color:#fff;margin-bottom:.4rem}
+.legal h2{font-size:2.4rem;margin:2.4rem 0 .6rem}
+.legal p,.legal li{margin-bottom:.8rem}
+.legal ul{padding-left:1.4rem}
+.note{border-left:3px solid var(--brass);background:var(--slate);padding:1rem 1.2rem;border-radius:0 var(--radius) var(--radius) 0;margin:1.6rem 0;color:var(--candle)}
+
+/* ---------- Footer ---------- */
+.site-footer{border-top:1px solid var(--line);padding:2.6rem 0;color:var(--dim);font-size:.9rem;background:#0b0e0f}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:space-between;align-items:center}
+.site-footer ul{display:flex;gap:1.4rem;list-style:none}
+.site-footer a{color:var(--bone)}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
