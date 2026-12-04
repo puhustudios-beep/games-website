@@ -195,3 +195,5 @@ section{padding:6rem 0}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 a.store:hover{color:#fff;border-color:var(--candle);transform:translateY(-2px)}
 a.store{transition:transform .15s,border-color .15s}
+.subtitle{font-family:"Jolly Lodger",cursive;font-size:clamp(2.2rem,4.5vw,3.4rem);color:var(--title);letter-spacing:.08em;line-height:1;margin-top:-.2rem;text-shadow:0 3px 0 #000}
+.subtitle.sm{font-size:1.7rem;margin:0}
